@@ -1,0 +1,360 @@
+
+44. Printing statistics.
+
+=== riscv_pipeline_top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      115 wires
+     1642 wire bits
+      104 public wires
+     1507 public wire bits
+       13 ports
+      143 port bits
+       21 cells
+        3   $add
+        6   $eq
+        1   $logic_and
+        1   $logic_or
+       10   $mux
+       16 submodules
+        1   $paramod$3baf747a45179b44f2f54632a3a5211802522b2b\instruction_memory
+        1   $paramod$74240abd73ec2d7fbc191ed202f9ca0628d4b4a9\data_memory
+        1   $paramod\program_counter\RESET_ADDR=32'00000000000000000000000000000000
+        1   $paramod\register_file\INTERNAL_BYPASS=s32'00000000000000000000000000000001
+        1   alu
+        1   branch_comparator
+        1   control_unit
+        1   ex_mem_reg
+        1   forwarding_unit
+        1   hazard_detection_unit
+        1   id_ex_reg
+        1   if_id_reg
+        1   immediate_generator
+        1   instruction_decoder
+        1   mem_wb_reg
+        1   writeback_mux
+
+=== hazard_detection_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       18 wires
+       30 wire bits
+       11 public wires
+       23 public wire bits
+       10 ports
+       22 port bits
+       12 cells
+        2   $eq
+        2   $logic_and
+        1   $logic_or
+        6   $mux
+        1   $reduce_bool
+
+=== forwarding_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       25 wires
+       45 wire bits
+        9 public wires
+       27 public wire bits
+        9 ports
+       27 port bits
+       18 cells
+        4   $eq
+        7   $logic_and
+        1   $logic_not
+        4   $mux
+        2   $reduce_bool
+
+=== mem_wb_reg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       20 wires
+      402 wire bits
+       20 public wires
+      402 public wire bits
+       20 ports
+      402 port bits
+        9 cells
+        9   $sdff
+
+=== ex_mem_reg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       26 wires
+      412 wire bits
+       26 public wires
+      412 public wire bits
+       26 ports
+      412 port bits
+       12 cells
+       12   $sdff
+
+=== id_ex_reg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       46 wires
+      454 wire bits
+       45 public wires
+      453 public wire bits
+       45 ports
+      453 port bits
+       22 cells
+        1   $logic_or
+       21   $sdff
+
+=== if_id_reg ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       11 wires
+      197 wire bits
+       10 public wires
+      196 public wire bits
+       10 ports
+      196 port bits
+        4 cells
+        1   $logic_or
+        3   $sdffe
+
+=== writeback_mux ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+      166 wire bits
+        6 public wires
+      162 public wire bits
+        6 ports
+      162 port bits
+        5 cells
+        3   $eq
+        1   $logic_not
+        1   $pmux
+
+=== $paramod\program_counter\RESET_ADDR=32'00000000000000000000000000000000 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        5 wires
+       67 wire bits
+        5 public wires
+       67 public wire bits
+        5 ports
+       67 port bits
+        1 cells
+        1   $sdffe
+
+=== branch_comparator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       16 wires
+       80 wire bits
+        4 public wires
+       68 public wire bits
+        4 ports
+       68 port bits
+       13 cells
+        6   $eq
+        2   $ge
+        1   $logic_not
+        2   $lt
+        1   $ne
+        1   $pmux
+
+=== control_unit ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       65 wires
+      103 wire bits
+       15 public wires
+       35 public wire bits
+       15 ports
+       35 port bits
+       62 cells
+       19   $eq
+        2   $logic_not
+       19   $mux
+        8   $pmux
+        2   $reduce_bool
+       12   $reduce_or
+
+=== alu ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       29 wires
+      439 wire bits
+        6 public wires
+      106 public wire bits
+        5 ports
+      101 port bits
+       25 cells
+        1   $add
+        1   $and
+       10   $eq
+        2   $logic_not
+        2   $lt
+        2   $mux
+        1   $or
+        1   $pmux
+        1   $shl
+        1   $shr
+        1   $sshr
+        1   $sub
+        1   $xor
+
+=== immediate_generator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        8 wires
+       72 wire bits
+        3 public wires
+       67 public wire bits
+        3 ports
+       67 port bits
+        6 cells
+        4   $eq
+        1   $logic_not
+        1   $pmux
+
+=== $paramod$3baf747a45179b44f2f54632a3a5211802522b2b\instruction_memory ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        3 wires
+       74 wire bits
+        3 public wires
+       74 public wire bits
+        2 ports
+       64 port bits
+
+=== instruction_decoder ===
+
+        +----------Local Count, excluding submodules.
+        | 
+        7 wires
+       64 wire bits
+        7 public wires
+       64 public wire bits
+        7 ports
+       64 port bits
+
+=== $paramod\register_file\INTERNAL_BYPASS=s32'00000000000000000000000000000001 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       29 wires
+      452 wire bits
+       10 public wires
+      146 public wire bits
+        9 ports
+      114 port bits
+       20 cells
+        2   $eq
+        3   $logic_and
+        2   $logic_not
+        1   $mem_v2
+       11   $mux
+        1   $reduce_bool
+
+=== $paramod$74240abd73ec2d7fbc191ed202f9ca0628d4b4a9\data_memory ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       51 wires
+      454 wire bits
+       15 public wires
+      182 public wire bits
+        7 ports
+      102 port bits
+       41 cells
+        3   $add
+        4   $eq
+        1   $logic_not
+        1   $mem_v2
+       28   $mux
+        3   $or
+        1   $pmux
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      271 riscv_pipeline_top
+       41 $paramod$74240abd73ec2d7fbc191ed202f9ca0628d4b4a9\data_memory
+        1 $paramod\program_counter\RESET_ADDR=32'00000000000000000000000000000000
+       20 $paramod\register_file\INTERNAL_BYPASS=s32'00000000000000000000000000000001
+       25 alu
+       13 branch_comparator
+       62 control_unit
+       12 ex_mem_reg
+       18 forwarding_unit
+       12 hazard_detection_unit
+       22 id_ex_reg
+        4 if_id_reg
+        6 immediate_generator
+        9 mem_wb_reg
+        5 writeback_mux
+
+        +----------Count including submodules.
+        | 
+      484 wires
+     5153 wire bits
+      299 public wires
+     3991 public wire bits
+      196 ports
+     2499 port bits
+        - memories
+        - memory bits
+        - processes
+      271 cells
+        7   $add
+        1   $and
+       60   $eq
+        2   $ge
+       13   $logic_and
+       11   $logic_not
+        4   $logic_or
+        4   $lt
+        2   $mem_v2
+       80   $mux
+        1   $ne
+        4   $or
+       13   $pmux
+        6   $reduce_bool
+       12   $reduce_or
+       42   $sdff
+        4   $sdffe
+        1   $shl
+        1   $shr
+        1   $sshr
+        1   $sub
+        1   $xor
+       16 submodules
+        1   $paramod$3baf747a45179b44f2f54632a3a5211802522b2b\instruction_memory
+        1   $paramod$74240abd73ec2d7fbc191ed202f9ca0628d4b4a9\data_memory
+        1   $paramod\program_counter\RESET_ADDR=32'00000000000000000000000000000000
+        1   $paramod\register_file\INTERNAL_BYPASS=s32'00000000000000000000000000000001
+        1   alu
+        1   branch_comparator
+        1   control_unit
+        1   ex_mem_reg
+        1   forwarding_unit
+        1   hazard_detection_unit
+        1   id_ex_reg
+        1   if_id_reg
+        1   immediate_generator
+        1   instruction_decoder
+        1   mem_wb_reg
+        1   writeback_mux
+

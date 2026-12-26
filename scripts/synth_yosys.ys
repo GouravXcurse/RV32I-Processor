@@ -1,0 +1,45 @@
+# Yosys synthesis script for generic cell-level statistics
+# Usage: yosys -s scripts/synth_yosys.ys
+# Requires: yosys installed on PATH
+
+read_verilog -DSYNTHESIS -Irtl/include \
+  rtl/common/program_counter.v \
+  rtl/common/instruction_memory.v \
+  rtl/common/instruction_decoder.v \
+  rtl/common/register_file.v \
+  rtl/common/immediate_generator.v \
+  rtl/common/alu.v \
+  rtl/common/control_unit.v \
+  rtl/common/branch_comparator.v \
+  rtl/common/data_memory.v \
+  rtl/common/writeback_mux.v \
+  rtl/core/riscv_single_cycle_top.v
+
+hierarchy -check -top riscv_single_cycle_top
+proc; opt; fsm; opt; memory -nomap; opt
+tee -o results/synth_single_cycle_stat.txt stat
+
+# Reset design and synthesize 5-stage pipelined core
+design -reset
+read_verilog -DSYNTHESIS -Irtl/include \
+  rtl/common/program_counter.v \
+  rtl/common/instruction_memory.v \
+  rtl/common/instruction_decoder.v \
+  rtl/common/register_file.v \
+  rtl/common/immediate_generator.v \
+  rtl/common/alu.v \
+  rtl/common/control_unit.v \
+  rtl/common/branch_comparator.v \
+  rtl/common/data_memory.v \
+  rtl/common/writeback_mux.v \
+  rtl/pipeline/if_id_reg.v \
+  rtl/pipeline/id_ex_reg.v \
+  rtl/pipeline/ex_mem_reg.v \
+  rtl/pipeline/mem_wb_reg.v \
+  rtl/pipeline/forwarding_unit.v \
+  rtl/pipeline/hazard_detection_unit.v \
+  rtl/core/riscv_pipeline_top.v
+
+hierarchy -check -top riscv_pipeline_top
+proc; opt; fsm; opt; memory -nomap; opt
+tee -o results/synth_pipeline_stat.txt stat

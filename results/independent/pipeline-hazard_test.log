@@ -1,0 +1,7 @@
+=== [PIPELINE] Running hazard_test from programs/hazard_test.hex (max 350 cycles) ===
+  Stats: stalls=3, flushes=105, forwarding_events=16
+[PASS] PIPELINE hazard_test completed with 0 errors.
+- testbench/tb_riscv_pipeline.v:228: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 4us; walltime 0.002 s; speed 2.097 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB

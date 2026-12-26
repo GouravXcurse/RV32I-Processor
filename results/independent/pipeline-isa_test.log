@@ -1,0 +1,7 @@
+=== [PIPELINE] Running isa_test from programs/isa_test.hex (max 350 cycles) ===
+  Stats: stalls=3, flushes=93, forwarding_events=35
+[PASS] PIPELINE isa_test completed with 0 errors.
+- testbench/tb_riscv_pipeline.v:228: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 4us; walltime 0.001 s; speed 2.381 ms/s
+- Verilator: cpu 0.002 s on 1 threads; allocated 2 MB

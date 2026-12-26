@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+simulation/*.vvp
+.env
+*.key
+.DS_Store
+Thumbs.db
+
+simulation/obj_*/
+simulation/verilator-*.vcd
+!simulation/verilator-pipeline-hazard_test.vcd
